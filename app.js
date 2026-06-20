@@ -228,6 +228,16 @@ function closePostModal() {
   postModalForm.reset();
 }
 
+function openSectionModal() {
+  populateProjectSelect();
+  sectionModal.classList.remove("hidden");
+}
+
+function closeSectionModal() {
+  sectionModal.classList.add("hidden");
+  if (sectionModalForm) sectionModalForm.reset();
+}
+
 function getFormData(form) {
   const data = {};
   new FormData(form).forEach((value, key) => {
