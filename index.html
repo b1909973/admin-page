@@ -101,6 +101,34 @@
           <tbody id="project-list"></tbody>
         </table>
       </section>
+
+      <section class="project-table-section">
+        <div class="section-heading">
+          <h3>Quản lý bài đăng</h3>
+          <button id="open-post-modal-btn" class="btn btn-primary">Tạo bài đăng mới</button>
+        </div>
+        <div class="project-filters" style="margin-bottom: 16px;">
+          <div class="filter-item" style="flex:1;">
+            <label for="post-search">Tìm kiếm bài đăng</label>
+            <input id="post-search" type="text" placeholder="Nhập tên, slug, mô tả..." />
+          </div>
+        </div>
+        <table class="project-table">
+          <thead>
+            <tr>
+              <th>Tiêu đề</th>
+              <th>Slug</th>
+              <th>Dự án</th>
+              <th>Giá</th>
+              <th>Diện tích</th>
+              <th>PN/PN</th>
+              <th>Nổi bật</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="post-list"></tbody>
+        </table>
+      </section>
     </main>
   </div>
 
@@ -188,6 +216,71 @@
         <div class="modal-actions">
           <button type="submit" class="btn btn-primary">Lưu dự án</button>
           <button type="button" class="btn btn-secondary" id="modal-cancel">Hủy</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="post-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Thêm bài đăng mới</h3>
+        <button type="button" class="modal-close" id="post-modal-close">×</button>
+      </div>
+      <form id="post-modal-form" class="modal-form">
+        <div class="modal-grid">
+          <label>
+            Dự án
+            <select name="project_id" required id="post-project-select"></select>
+          </label>
+          <label>
+            Tiêu đề
+            <input name="title" type="text" required />
+          </label>
+          <label>
+            Slug
+            <input name="slug" type="text" placeholder="bai-dang-moi" />
+          </label>
+          <label>
+            Giá
+            <input name="price" type="number" step="0.01" />
+          </label>
+          <label>
+            Diện tích (m²)
+            <input name="area" type="number" step="0.01" />
+          </label>
+          <label>
+            Phòng ngủ
+            <input name="bedrooms" type="number" min="0" />
+          </label>
+          <label>
+            Phòng tắm
+            <input name="bathrooms" type="number" min="0" />
+          </label>
+          <label>
+            Tầng
+            <input name="floor_number" type="number" min="0" />
+          </label>
+          <label>
+            Nội thất
+            <input name="furniture" type="text" />
+          </label>
+          <label>
+            Thumbnail URL
+            <input name="thumbnail" type="url" />
+          </label>
+          <label>
+            Mô tả
+            <input name="description" type="text" />
+          </label>
+          <label class="checkbox-label">
+            <input name="is_featured" type="checkbox" />
+            Nổi bật
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Lưu bài đăng</button>
+          <button type="button" class="btn btn-secondary" id="post-modal-cancel">Hủy</button>
         </div>
       </form>
     </div>

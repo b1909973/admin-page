@@ -51,17 +51,46 @@ const statusLabels = {
   completed: "Hoàn thành",
 };
 
+const posts = [
+  {
+    id: 1,
+    project_id: 1,
+    title: "Căn hộ 2 phòng ngủ Sunny Garden",
+    slug: "can-ho-2-phong-ngu-sunny-garden",
+    price: 3200000000,
+    area: 85.5,
+    bedrooms: 2,
+    bathrooms: 2,
+    floor_number: 12,
+    furniture: "Full nội thất",
+    description: "Căn hộ view đẹp, thiết kế hiện đại.",
+    thumbnail: "https://via.placeholder.com/120x80.png?text=Sunny+Garden+Post",
+    is_featured: true,
+    view_count: 120,
+    created_at: "2026-06-21 10:00:00",
+    updated_at: "2026-06-21 10:00:00",
+  },
+];
+
 const projectList = document.getElementById("project-list");
+const postList = document.getElementById("post-list");
 const projectCount = document.getElementById("project-count");
 const projectCountText = document.getElementById("project-count-text");
 const statusFilter = document.getElementById("status");
 const regionFilter = document.getElementById("region");
 const searchInput = document.getElementById("search");
+const postSearchInput = document.getElementById("post-search");
 const openModalBtn = document.getElementById("open-modal-btn");
 const projectModal = document.getElementById("project-modal");
 const modalClose = document.getElementById("modal-close");
 const modalCancel = document.getElementById("modal-cancel");
 const modalForm = document.getElementById("modal-form");
+const openPostModalBtn = document.getElementById("open-post-modal-btn");
+const postModal = document.getElementById("post-modal");
+const postModalClose = document.getElementById("post-modal-close");
+const postModalCancel = document.getElementById("post-modal-cancel");
+const postModalForm = document.getElementById("post-modal-form");
+const postProjectSelect = document.getElementById("post-project-select");
 
 function renderProjects(items) {
   projectList.innerHTML = items
@@ -85,6 +114,29 @@ function renderProjects(items) {
 
   projectCount.textContent = items.length;
   projectCountText.textContent = `${items.length} dự án hiển thị`;
+}
+
+function renderPosts(items) {
+  postList.innerHTML = items
+    .map((post) => {
+      const project = projects.find((proj) => proj.id === post.project_id);
+      return `
+        <tr>
+          <td>${post.title}</td>
+          <td>${post.slug || "-"}</td>
+          <td>${project ? project.name : "-"}</td>
+          <td>${post.price ? post.price.toLocaleString("vi-VN") + " đ" : "-"}</td>
+          <td>${post.area ? post.area + " m²" : "-"}</td>
+          <td>${post.bedrooms || 0}/${post.bathrooms || 0}</td>
+          <td><span class="badge badge-${post.is_featured}">${post.is_featured ? "Có" : "Không"}</span></td>
+          <td class="project-actions">
+            <button type="button">Xem</button>
+            <button type="button">Sửa</button>
+          </td>
+        </tr>
+      `;
+    })
+    .join("");
 }
 
 function applyFilters() {
@@ -120,6 +172,16 @@ function closeModal() {
   modalForm.reset();
 }
 
+function openPostModal() {
+  populateProjectSelect();
+  postModal.classList.remove("hidden");
+}
+
+function closePostModal() {
+  postModal.classList.add("hidden");
+  postModalForm.reset();
+}
+
 function getFormData(form) {
   const data = {};
   new FormData(form).forEach((value, key) => {
@@ -133,6 +195,12 @@ function getFormData(form) {
     data.is_featured = false;
   }
   return data;
+}
+
+function populateProjectSelect() {
+  postProjectSelect.innerHTML = projects
+    .map((project) => `<option value="${project.id}">${project.name}</option>`)
+    .join("");
 }
 
 modalForm.addEventListener("submit", (event) => {
@@ -173,6 +241,40 @@ modalForm.addEventListener("submit", (event) => {
   closeModal();
 });
 
+postModalForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const rawData = getFormData(postModalForm);
+  const newPost = {
+    id: posts.length + 1,
+    project_id: Number(rawData.project_id),
+    title: rawData.title,
+    slug:
+      rawData.slug ||
+      rawData.title
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, "-")
+        .replace(/[^a-z0-9-]/g, ""),
+    price: rawData.price ? Number(rawData.price) : null,
+    area: rawData.area ? Number(rawData.area) : null,
+    bedrooms: rawData.bedrooms ? Number(rawData.bedrooms) : 0,
+    bathrooms: rawData.bathrooms ? Number(rawData.bathrooms) : 0,
+    floor_number: rawData.floor_number ? Number(rawData.floor_number) : 0,
+    furniture: rawData.furniture,
+    description: rawData.description,
+    thumbnail: rawData.thumbnail,
+    is_featured: rawData.is_featured,
+    view_count: 0,
+    created_at: new Date().toISOString().slice(0, 19).replace("T", " "),
+    updated_at: new Date().toISOString().slice(0, 19).replace("T", " "),
+  };
+
+  posts.push(newPost);
+  renderPosts(posts);
+  closePostModal();
+});
+
 openModalBtn.addEventListener("click", openModal);
 modalClose.addEventListener("click", closeModal);
 modalCancel.addEventListener("click", closeModal);
@@ -182,8 +284,32 @@ projectModal.addEventListener("click", (event) => {
   }
 });
 
+openPostModalBtn.addEventListener("click", openPostModal);
+postModalClose.addEventListener("click", closePostModal);
+postModalCancel.addEventListener("click", closePostModal);
+postModal.addEventListener("click", (event) => {
+  if (event.target === postModal) {
+    closePostModal();
+  }
+});
+
 statusFilter.addEventListener("change", applyFilters);
 regionFilter.addEventListener("change", applyFilters);
 searchInput.addEventListener("input", applyFilters);
+postSearchInput.addEventListener("input", () => {
+  const term = postSearchInput.value.trim().toLowerCase();
+  const filtered = posts.filter((post) => {
+    const project = projects.find((proj) => proj.id === post.project_id);
+    return (
+      term === "" ||
+      post.title.toLowerCase().includes(term) ||
+      (post.slug && post.slug.toLowerCase().includes(term)) ||
+      (project && project.name.toLowerCase().includes(term)) ||
+      (post.description && post.description.toLowerCase().includes(term))
+    );
+  });
+  renderPosts(filtered);
+});
 
 renderProjects(projects);
+renderPosts(posts);
