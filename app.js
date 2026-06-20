@@ -72,6 +72,22 @@ const posts = [
   },
 ];
 
+const sections = [
+  {
+    id: 1,
+    project_id: 1,
+    section_type: "hero",
+    title: "Giới thiệu Sunny Garden",
+    subtitle: "Vị trí và tiện ích",
+    content: "Phần giới thiệu ngắn về dự án.",
+    image_url: "https://via.placeholder.com/300x150.png?text=Section",
+    sort_order: 0,
+    is_active: true,
+    created_at: "2026-06-21 11:00:00",
+    updated_at: "2026-06-21 11:00:00",
+  },
+];
+
 const projectList = document.getElementById("project-list");
 const postList = document.getElementById("post-list");
 const projectCount = document.getElementById("project-count");
@@ -91,6 +107,13 @@ const postModalClose = document.getElementById("post-modal-close");
 const postModalCancel = document.getElementById("post-modal-cancel");
 const postModalForm = document.getElementById("post-modal-form");
 const postProjectSelect = document.getElementById("post-project-select");
+const sectionList = document.getElementById("section-list");
+const openSectionModalBtn = document.getElementById("open-section-modal-btn");
+const sectionModal = document.getElementById("section-modal");
+const sectionModalClose = document.getElementById("section-modal-close");
+const sectionModalCancel = document.getElementById("section-modal-cancel");
+const sectionModalForm = document.getElementById("section-modal-form");
+const sectionProjectSelect = document.getElementById("section-project-select");
 
 function renderProjects(items) {
   projectList.innerHTML = items
@@ -137,6 +160,29 @@ function renderPosts(items) {
       `;
     })
     .join("");
+}
+
+function renderSections(items) {
+  sectionList.innerHTML = items
+    .map((s) => {
+      const project = projects.find((p) => p.id === s.project_id);
+      return `
+        <tr>
+          <td>${s.section_type || '-'}</td>
+          <td>${s.title || '-'}</td>
+          <td>${s.subtitle || '-'}</td>
+          <td>${project ? project.name : '-'}</td>
+          <td>${s.image_url ? '<a href="' + s.image_url + '" target="_blank">view</a>' : '-'}</td>
+          <td>${s.sort_order || 0}</td>
+          <td>${s.is_active ? 'Hoạt động' : 'Vô hiệu'}</td>
+          <td class="project-actions">
+            <button type="button">Xem</button>
+            <button type="button">Sửa</button>
+          </td>
+        </tr>
+      `;
+    })
+    .join('');
 }
 
 function applyFilters() {
@@ -198,9 +244,9 @@ function getFormData(form) {
 }
 
 function populateProjectSelect() {
-  postProjectSelect.innerHTML = projects
-    .map((project) => `<option value="${project.id}">${project.name}</option>`)
-    .join("");
+  const options = projects.map((project) => `<option value="${project.id}">${project.name}</option>`).join("");
+  postProjectSelect.innerHTML = options;
+  if (sectionProjectSelect) sectionProjectSelect.innerHTML = options;
 }
 
 modalForm.addEventListener("submit", (event) => {
@@ -275,6 +321,27 @@ postModalForm.addEventListener("submit", (event) => {
   closePostModal();
 });
 
+sectionModalForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const rawData = getFormData(sectionModalForm);
+  const newSection = {
+    id: sections.length + 1,
+    project_id: Number(rawData.project_id),
+    section_type: rawData.section_type,
+    title: rawData.title,
+    subtitle: rawData.subtitle,
+    content: rawData.content,
+    image_url: rawData.image_url,
+    sort_order: rawData.sort_order ? Number(rawData.sort_order) : 0,
+    is_active: !!rawData.is_active,
+    created_at: new Date().toISOString().slice(0, 19).replace("T", " "),
+    updated_at: new Date().toISOString().slice(0, 19).replace("T", " "),
+  };
+  sections.push(newSection);
+  renderSections(sections);
+  closeSectionModal();
+});
+
 openModalBtn.addEventListener("click", openModal);
 modalClose.addEventListener("click", closeModal);
 modalCancel.addEventListener("click", closeModal);
@@ -290,6 +357,15 @@ postModalCancel.addEventListener("click", closePostModal);
 postModal.addEventListener("click", (event) => {
   if (event.target === postModal) {
     closePostModal();
+  }
+});
+
+openSectionModalBtn.addEventListener("click", openSectionModal);
+sectionModalClose.addEventListener("click", closeSectionModal);
+sectionModalCancel.addEventListener("click", closeSectionModal);
+sectionModal.addEventListener("click", (event) => {
+  if (event.target === sectionModal) {
+    closeSectionModal();
   }
 });
 

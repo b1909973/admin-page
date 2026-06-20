@@ -129,6 +129,34 @@
           <tbody id="post-list"></tbody>
         </table>
       </section>
+
+        <section class="project-table-section">
+          <div class="section-heading">
+            <h3>Quản lý section dự án</h3>
+            <button id="open-section-modal-btn" class="btn btn-primary">Tạo section mới</button>
+          </div>
+          <div class="project-filters" style="margin-bottom: 16px;">
+            <div class="filter-item" style="flex:1;">
+              <label for="section-search">Tìm kiếm section</label>
+              <input id="section-search" type="text" placeholder="Nhập tiêu đề hoặc nội dung..." />
+            </div>
+          </div>
+          <table class="project-table">
+            <thead>
+              <tr>
+                <th>Loại</th>
+                <th>Tiêu đề</th>
+                <th>Phụ đề</th>
+                <th>Dự án</th>
+                <th>Ảnh</th>
+                <th>Sắp xếp</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="section-list"></tbody>
+          </table>
+        </section>
     </main>
   </div>
 
@@ -281,6 +309,55 @@
         <div class="modal-actions">
           <button type="submit" class="btn btn-primary">Lưu bài đăng</button>
           <button type="button" class="btn btn-secondary" id="post-modal-cancel">Hủy</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="section-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Thêm section dự án</h3>
+        <button type="button" class="modal-close" id="section-modal-close">×</button>
+      </div>
+      <form id="section-modal-form" class="modal-form">
+        <div class="modal-grid">
+          <label>
+            Dự án
+            <select name="project_id" required id="section-project-select"></select>
+          </label>
+          <label>
+            Loại section
+            <input name="section_type" type="text" placeholder="hero, gallery, features..." />
+          </label>
+          <label>
+            Tiêu đề
+            <input name="title" type="text" />
+          </label>
+          <label>
+            Phụ đề
+            <input name="subtitle" type="text" />
+          </label>
+          <label class="full-width">
+            Nội dung
+            <textarea name="content" rows="4"></textarea>
+          </label>
+          <label>
+            Image URL
+            <input name="image_url" type="url" />
+          </label>
+          <label>
+            Sắp xếp
+            <input name="sort_order" type="number" value="0" />
+          </label>
+          <label class="checkbox-label">
+            <input name="is_active" type="checkbox" checked />
+            Kích hoạt
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Lưu section</button>
+          <button type="button" class="btn btn-secondary" id="section-modal-cancel">Hủy</button>
         </div>
       </form>
     </div>
