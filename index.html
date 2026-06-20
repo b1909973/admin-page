@@ -32,7 +32,7 @@
           <p>Giám sát tiến độ, thống kê và trạng thái dự án</p>
         </div>
         <div class="actions">
-          <button class="btn btn-primary">Tạo mới dự án</button>
+          <button id="open-modal-btn" class="btn btn-primary">Tạo mới dự án</button>
           <button class="btn btn-secondary">Bộ lọc</button>
         </div>
       </header>
@@ -102,6 +102,60 @@
       </section>
     </main>
   </div>
+
+  <div class="modal-overlay hidden" id="project-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Thêm dự án mới</h3>
+        <button type="button" class="modal-close" id="modal-close">×</button>
+      </div>
+      <form id="modal-form" class="modal-form">
+        <div class="modal-grid">
+          <label>
+            Tên dự án
+            <input name="name" type="text" required />
+          </label>
+          <label>
+            Slug
+            <input name="slug" type="text" placeholder="du-an-moi" />
+          </label>
+          <label>
+            Địa chỉ
+            <input name="address" type="text" />
+          </label>
+          <label>
+            Hotline
+            <input name="hotline" type="text" />
+          </label>
+          <label>
+            Trạng thái
+            <select name="status">
+              <option value="planned">Lập kế hoạch</option>
+              <option value="building">Đang xây dựng</option>
+              <option value="completed">Hoàn thành</option>
+            </select>
+          </label>
+          <label>
+            Tiến độ (%)
+            <input name="progress" type="number" min="0" max="100" value="0" />
+          </label>
+          <label>
+            Giá trị
+            <input name="value" type="text" placeholder="120 tỷ" />
+          </label>
+          <label class="checkbox-label">
+            <input name="is_featured" type="checkbox" />
+            Nổi bật
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Lưu dự án</button>
+          <button type="button" class="btn btn-secondary" id="modal-cancel">Hủy</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script src="app.js"></script>
 </body>
 </html>
