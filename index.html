@@ -51,8 +51,8 @@
           <p>8</p>
         </div>
         <div class="card statistic-card">
-          <h3>Tổng số căn</h3>
-          <p>1,120</p>
+          <h3>Tổng dự án</h3>
+          <p id="project-count">6</p>
         </div>
       </section>
 
@@ -77,24 +77,25 @@
         </div>
         <div class="filter-item search-box">
           <label for="search">Tìm kiếm</label>
-          <input id="search" type="text" placeholder="Nhập tên dự án..." />
+          <input id="search" type="text" placeholder="Nhập tên, slug, địa chỉ..." />
         </div>
       </section>
 
       <section class="project-table-section">
         <div class="section-heading">
           <h3>Danh sách dự án</h3>
-          <span>6 dự án hiển thị</span>
+          <span id="project-count-text">6 dự án hiển thị</span>
         </div>
         <table class="project-table">
           <thead>
             <tr>
-              <th>Dự án</th>
-              <th>Vị trí</th>
+              <th>Tên dự án</th>
+              <th>Slug</th>
+              <th>Địa chỉ</th>
+              <th>Hotline</th>
+              <th>Nổi bật</th>
               <th>Trạng thái</th>
-              <th>Tiến độ</th>
-              <th>Giá trị</th>
-              <th>Quản lý</th>
+              <th>Thao tác</th>
             </tr>
           </thead>
           <tbody id="project-list"></tbody>
@@ -120,12 +121,52 @@
             <input name="slug" type="text" placeholder="du-an-moi" />
           </label>
           <label>
+            Mô tả ngắn
+            <input name="short_description" type="text" />
+          </label>
+          <label>
+            Nội dung
+            <input name="content" type="text" />
+          </label>
+          <label>
             Địa chỉ
             <input name="address" type="text" />
           </label>
           <label>
+            Thumbnail URL
+            <input name="thumbnail" type="url" />
+          </label>
+          <label>
+            Banner URL
+            <input name="banner_image" type="url" />
+          </label>
+          <label>
             Hotline
             <input name="hotline" type="text" />
+          </label>
+          <label>
+            YouTube URL
+            <input name="youtube_url" type="url" />
+          </label>
+          <label>
+            Latitude
+            <input name="latitude" type="number" step="0.00000001" />
+          </label>
+          <label>
+            Longitude
+            <input name="longitude" type="number" step="0.00000001" />
+          </label>
+          <label>
+            SEO Title
+            <input name="seo_title" type="text" />
+          </label>
+          <label>
+            SEO Description
+            <input name="seo_description" type="text" />
+          </label>
+          <label>
+            SEO Keywords
+            <input name="seo_keywords" type="text" />
           </label>
           <label>
             Trạng thái
@@ -138,10 +179,6 @@
           <label>
             Tiến độ (%)
             <input name="progress" type="number" min="0" max="100" value="0" />
-          </label>
-          <label>
-            Giá trị
-            <input name="value" type="text" placeholder="120 tỷ" />
           </label>
           <label class="checkbox-label">
             <input name="is_featured" type="checkbox" />
